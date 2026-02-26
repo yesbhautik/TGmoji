@@ -502,6 +502,7 @@ svg {
                 filename: `animation-${Date.now()}.gif`,
                 size: _formatSize(gifBlob.size),
             };
+            onProgress?.('format-ready', { format: 'gif', result: results.gif });
         }
 
         // Step 3: Telegram Emoji WebM (100×100)
@@ -529,6 +530,7 @@ svg {
                 size: _formatSize(webmBlob.size),
                 meetsTelegramLimit: webmBlob.size <= 256 * 1024,
             };
+            onProgress?.('format-ready', { format: 'webm', result: results.webm });
         }
 
         // Step 4: Telegram Sticker WebM (512px side)
@@ -560,6 +562,7 @@ svg {
                 dimensions: `${dims.w}×${dims.h}`,
                 meetsTelegramLimit: stickerBlob.size <= 256 * 1024,
             };
+            onProgress?.('format-ready', { format: 'sticker', result: results.sticker });
         }
 
         return results;

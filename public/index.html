@@ -142,6 +142,10 @@
   }
   </script>
 
+  <link rel="manifest" href="manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -180,7 +184,7 @@
         <div class="drop-zone-icon">📂</div>
         <h3>Drop your animated SVG here</h3>
         <p>or <span class="browse-link" id="browseLink">browse files</span> to select</p>
-        <input type="file" id="fileInput" class="file-input" accept=".svg,image/svg+xml">
+        <input type="file" id="fileInput" class="file-input" accept=".svg,image/svg+xml" multiple>
       </div>
 
       <div class="file-info" id="fileInfo">
@@ -199,6 +203,32 @@
           Preview
         </div>
         <div class="svg-preview-container" id="svgPreview"></div>
+      </div>
+    </section>
+
+    <!-- Batch Input Queue (hidden until multiple files uploaded) -->
+    <section class="glass-card batch-input-section" id="batchInputSection" style="display: none; margin-top: 1.5rem;">
+      <div class="card-title">
+        <div class="icon">📁</div>
+        <span>Selected Files</span>
+        <span class="batch-count" id="batchCount">0 files</span>
+      </div>
+      <div class="batch-input-grid" id="batchInputGrid"></div>
+    </section>
+
+    <!-- Presets -->
+    <section class="glass-card preset-section" style="margin-top: 1.5rem;">
+      <div class="card-title">
+        <div class="icon">🎯</div>
+        Quick Presets
+      </div>
+      <div class="preset-bar" id="presetBar">
+        <button class="preset-pill" data-preset="telegram-emoji">💬 Telegram Emoji</button>
+        <button class="preset-pill" data-preset="telegram-sticker">🏷️ Telegram Sticker</button>
+        <button class="preset-pill" data-preset="discord-emoji">🎮 Discord Emoji</button>
+        <button class="preset-pill" data-preset="hq-gif">✨ High Quality GIF</button>
+        <button class="preset-pill active" data-preset="all-formats">📦 All Formats</button>
+        <button class="preset-pill" data-preset="custom">⚙️ Custom</button>
       </div>
     </section>
 
@@ -333,7 +363,7 @@
       </button>
     </div>
 
-    <!-- Progress -->
+    <!-- Progress (Single File) -->
     <div class="progress-section" id="progressSection">
       <div class="glass-card">
         <div class="progress-bar-wrapper">
@@ -342,6 +372,27 @@
         <div class="progress-text" id="progressText">Starting conversion...</div>
       </div>
     </div>
+
+    <!-- Batch Output (Processing/Results) -->
+    <section class="batch-output-section" id="batchOutputSection" style="display: none; margin-top: 1.5rem;">
+      <div class="glass-card">
+        <div class="card-title"
+          style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+          <div>
+            <div class="icon">⏳</div>
+            <span id="batchOutputTitle">Processing...</span>
+          </div>
+          <div class="batch-actions" id="batchActions" style="display: none;">
+            <button class="convert-btn download-all-btn" id="downloadAllBtn"
+              style="padding: 0.5rem 1rem; font-size: 0.8rem; margin: 0; min-width: auto;">
+              <span class="btn-icon">📦</span> Download All as ZIP
+            </button>
+          </div>
+        </div>
+        <div class="batch-output-grid" id="batchOutputGrid"
+          style="margin-top: 1rem; display: flex; flex-direction: column; gap: 1rem;"></div>
+      </div>
+    </section>
 
     <!-- Error -->
     <div class="error-message" id="errorMessage"></div>
@@ -464,7 +515,8 @@
           <summary>What animation types are supported?</summary>
           <p>TGmoji handles both CSS <code>@keyframes</code> animations and SMIL <code>&lt;animate&gt;</code> /
             <code>&lt;animateTransform&gt;</code> elements — including opacity, fill, stroke-dasharray, transforms,
-            filters, and colours.</p>
+            filters, and colours.
+          </p>
         </details>
         <details class="faq-item">
           <summary>Does it work in Safari?</summary>
@@ -498,12 +550,20 @@
 
   </div>
 
+  <!-- JSZip for batch ZIP download -->
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3/dist/jszip.min.js"></script>
   <!-- gif.js library for GIF encoding (Web Worker based) -->
   <script src="https://cdn.jsdelivr.net/npm/gif.js@0.2.0/dist/gif.js"></script>
   <!-- Client-side conversion engine -->
   <script src="converter.js"></script>
   <!-- Application logic -->
   <script src="app.js"></script>
+  <!-- Service Worker for offline/PWA -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => { });
+    }
+  </script>
 </body>
 
 </html>
