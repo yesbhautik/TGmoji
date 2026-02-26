@@ -880,6 +880,394 @@ body::before {
     }
 }
 
+/* ── Batch Queue ── */
+.batch-count {
+    margin-left: auto;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--accent-blue-light);
+    background: rgba(99, 102, 241, 0.12);
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+}
+
+/* ── Batch Input Grid ── */
+.batch-input-section {
+    padding: 1rem;
+}
+
+.batch-input-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 0.75rem;
+    max-height: 250px;
+    overflow-y: auto;
+    margin-top: 1rem;
+    padding-top: 8px;
+    padding-right: 8px;
+}
+
+.batch-input-card {
+    position: relative;
+    background: rgba(15, 23, 42, 0.4);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-sm);
+    padding: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    text-align: center;
+}
+
+.batch-remove-btn {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #ef4444;
+    color: white;
+    border: none;
+    font-size: 10px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    z-index: 2;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.batch-remove-btn:hover {
+    transform: scale(1.1);
+    background: #dc2626;
+}
+
+.batch-input-thumb {
+    width: 48px;
+    height: 48px;
+    border-radius: 6px;
+    background: rgba(15, 23, 42, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.batch-input-thumb svg {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.batch-input-name {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ── Batch Output Section ── */
+.batch-output-section {
+    width: 100%;
+}
+
+.batch-output-card {
+    background: rgba(15, 23, 42, 0.4);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: border-color 0.3s ease;
+}
+
+.batch-output-card.processing {
+    border-color: var(--accent-blue);
+}
+
+.batch-output-card.done {
+    border-color: var(--accent-emerald);
+}
+
+.batch-output-card.error {
+    border-color: #ef4444;
+}
+
+.batch-output-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    background: rgba(15, 23, 42, 0.6);
+    border-bottom: 1px solid var(--border-glass);
+    gap: 0.75rem;
+}
+
+.batch-output-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-grow: 1;
+}
+
+.batch-output-status {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.per-file-zip-btn {
+    padding: 0.2rem 0.6rem;
+    font-size: 0.7rem;
+    margin-left: auto;
+    background: rgba(99, 102, 241, 0.2);
+    border: 1px solid rgba(99, 102, 241, 0.4);
+    color: var(--accent-blue);
+    cursor: pointer;
+}
+
+.per-file-zip-btn:hover {
+    background: rgba(99, 102, 241, 0.4);
+}
+
+.batch-output-card.processing .batch-output-status {
+    color: var(--accent-blue-light);
+}
+
+.batch-output-card.done .batch-output-status {
+    color: var(--accent-emerald);
+}
+
+.batch-output-card.error .batch-output-status {
+    color: #f87171;
+}
+
+.batch-output-body {
+    padding: 1rem;
+    display: flex;
+    align-items: stretch;
+    gap: 1.5rem;
+    overflow-x: auto;
+}
+
+/* ── Circular Progress ── */
+.batch-progress-circle {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+    align-self: center;
+}
+
+.batch-progress-circle svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.circle-bg {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.1);
+    stroke-width: 3.8;
+}
+
+.circle-path {
+    fill: none;
+    stroke: var(--accent-blue);
+    stroke-width: 3.8;
+    stroke-linecap: round;
+    transition: stroke-dasharray 0.3s ease;
+}
+
+.circle-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* ── Batch Output Results Grid ── */
+.batch-results-grid {
+    display: flex;
+    gap: 0.75rem;
+    flex: 1;
+}
+
+.batch-result-card {
+    flex-shrink: 0;
+    background: rgba(10, 14, 26, 0.5);
+    border: 1px solid var(--border-glass);
+    border-radius: 8px;
+    padding: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    min-width: 120px;
+    transition: border-color 0.3s ease;
+}
+
+.ready-fade-in {
+    animation: readyFade 0.3s ease-out forwards;
+}
+
+@keyframes readyFade {
+    0% {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.batch-result-preview {
+    width: 70px;
+    height: 70px;
+    border-radius: 6px;
+    overflow: hidden;
+    background: repeating-conic-gradient(rgba(255, 255, 255, 0.05) 0% 25%, transparent 0% 50%) 0 0 / 16px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.batch-result-preview img,
+.batch-result-preview video {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.batch-result-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+}
+
+.batch-result-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.batch-result-size {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+}
+
+.batch-tg-badge {
+    font-size: 0.6rem;
+    font-weight: 600;
+    padding: 0.1rem 0.4rem;
+    border-radius: 999px;
+}
+
+.batch-tg-badge.pass {
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--accent-emerald);
+}
+
+.batch-tg-badge.fail {
+    background: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+}
+
+.batch-download-btn {
+    display: inline-block;
+    padding: 0.3rem 0.65rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    color: #fff;
+    background: var(--gradient-primary);
+    border-radius: 999px;
+    text-decoration: none;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.batch-download-btn:hover {
+    box-shadow: 0 2px 10px rgba(99, 102, 241, 0.3);
+    transform: translateY(-1px);
+}
+
+.batch-error-msg {
+    padding: 0.5rem 1rem;
+    font-size: 0.8rem;
+    color: #f87171;
+    background: rgba(239, 68, 68, 0.1);
+}
+
+.batch-actions {
+    margin-top: 0.75rem;
+    text-align: center;
+}
+
+.download-all-btn {
+    background: linear-gradient(135deg, #10b981, #059669) !important;
+    box-shadow: 0 4px 20px rgba(16, 185, 129, 0.3) !important;
+}
+
+.download-all-btn:hover {
+    box-shadow: 0 8px 30px rgba(16, 185, 129, 0.4) !important;
+}
+
+/* ── Preset Bar ── */
+.preset-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.preset-pill {
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-glass);
+    background: rgba(15, 23, 42, 0.4);
+    color: var(--text-secondary);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.preset-pill:hover {
+    border-color: var(--border-active);
+    color: var(--text-primary);
+    background: rgba(99, 102, 241, 0.08);
+}
+
+.preset-pill.active {
+    background: var(--gradient-primary);
+    border-color: transparent;
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 2px 12px rgba(99, 102, 241, 0.3);
+}
+
 /* ── Benefits Grid ── */
 .seo-section {
     margin-top: 2rem;
